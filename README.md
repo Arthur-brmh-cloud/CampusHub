@@ -36,9 +36,4 @@ Commit prefixes: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 
 ## Contributors
 - Awwal Braimah 
-- David Adesokangit add README.md
-git commit -m "docs: update README"
-git push origin main
-
-git checkout -b develop
-git push -u origin develop
+- David Adesokan
