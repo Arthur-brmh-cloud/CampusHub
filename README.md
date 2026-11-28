@@ -35,4 +35,10 @@ Java 25 · Spring Boot 4.2 (Web MVC, Data JPA, Security, Validation) · Flyway �
 Commit prefixes: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 
 ## Contributors
-- TBD
+- Awwal Braimah 
+- David Adesokangit add README.md
+git commit -m "docs: update README"
+git push origin main
+
+git checkout -b develop
+git push -u origin develop
