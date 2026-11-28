@@ -36,7 +36,4 @@ Commit prefixes: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 
 ## Contributors
 - Awwal Braimah 
-- David Adesokangit add README.md
-
-git checkout -b develop
-git push -u origin develop
+- David Adesokan
