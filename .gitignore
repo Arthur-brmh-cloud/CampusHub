@@ -1,0 +1,17 @@
+# Build output
+target/
+backend/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Secrets / local config - never commit
+.env
+*.env
+application-local.properties
