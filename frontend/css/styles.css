@@ -1,1 +1,132 @@
-body { font-family: system-ui, sans-serif; margin: 2rem; }
+/* CampusHub styles - shared by all pages */
+
+:root {
+  --blue: #2f4bd6;
+  --blue-dark: #2339a8;
+  --text: #1c2233;
+  --muted: #5f6880;
+  --line: #dde1ec;
+  --page: #f4f6fb;
+  --card: #ffffff;
+  --red: #b3261e;
+  --green: #1b7a3d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: var(--blue);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+.topbar .who { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
+.topbar .role-tag {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* ---------- Page layout ---------- */
+main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+main h2 { margin: 0 0 1rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.card h3 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+td.empty { color: var(--muted); font-style: italic; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Forms ---------- */
+label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0.75rem 0 0.25rem; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+textarea { min-height: 70px; resize: vertical; }
+
+button {
+  margin-top: 1rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--blue-dark); }
+button.secondary { background: white; color: var(--blue); border: 1px solid var(--blue); }
+button.secondary:hover { background: #eef1ff; }
+.topbar button {
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  background: white;
+  color: var(--blue);
+}
+
+/* ---------- Messages ---------- */
+.message { margin-top: 0.75rem; font-size: 0.9rem; min-height: 1.2rem; }
+.message.error { color: var(--red); }
+.message.success { color: var(--green); }
+
+/* ---------- Small extras ---------- */
+.badge { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge.good { background: #dff3e6; color: var(--green); }
+.badge.warn { background: #fff0d6; color: #8a5a00; }
+.badge.bad  { background: #fbe0de; color: var(--red); }
+
+.stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.stat {
+  flex: 1 1 140px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+.stat .number { font-size: 1.6rem; font-weight: 700; color: var(--blue); }
+.stat .label { color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Login page ---------- */
+.login-box { max-width: 400px; margin: 3rem auto; }
+.login-box h1 { text-align: center; color: var(--blue); margin-bottom: 0.25rem; }
+.login-box .subtitle { text-align: center; color: var(--muted); margin-top: 0; }
+.login-box button { width: 100%; }
+.demo-box { font-size: 0.85rem; color: var(--muted); }
+.demo-box code { background: var(--page); padding: 0.05rem 0.35rem; border-radius: 4px; }
