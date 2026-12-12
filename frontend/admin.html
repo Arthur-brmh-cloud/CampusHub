@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusHub - Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CampusHub</h1>
+    <div class="who">
+      <span id="userName"></span>
+      <span class="role-tag">Admin</span>
+      <button id="logoutButton">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Admin dashboard</h2>
+
+    <div class="stats">
+      <div class="stat"><div class="number" id="studentCount">0</div><div class="label">Students</div></div>
+      <div class="stat"><div class="number" id="lecturerCount">0</div><div class="label">Lecturers</div></div>
+      <div class="stat"><div class="number" id="moduleCount">0</div><div class="label">Modules</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Modules</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>Lecturer</th><th>Students</th></tr></thead>
+          <tbody id="modulesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Students</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th></tr></thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lecturers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th></tr></thead>
+            <tbody id="lecturersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Add a student or lecturer</h3>
+        <form id="userForm">
+          <label for="newUserName">Full name</label>
+          <input type="text" id="newUserName" required>
+          <label for="newUserEmail">Email</label>
+          <input type="email" id="newUserEmail" required>
+          <label for="newUserPassword">Temporary password</label>
+          <input type="password" id="newUserPassword" required minlength="6">
+          <label for="newUserRole">Role</label>
+          <select id="newUserRole">
+            <option value="STUDENT">Student</option>
+            <option value="LECTURER">Lecturer</option>
+          </select>
+          <button type="submit">Add user</button>
+          <div id="userMessage" class="message" role="status"></div>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Add a module</h3>
+          <form id="moduleForm">
+            <label for="moduleCode">Module code</label>
+            <input type="text" id="moduleCode" required placeholder="e.g. CS104">
+            <label for="moduleName">Module name</label>
+            <input type="text" id="moduleName" required>
+            <label for="moduleLecturer">Lecturer</label>
+            <select id="moduleLecturer"></select>
+            <button type="submit">Add module</button>
+            <div id="moduleMessage" class="message" role="status"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Enrol a student in a module</h3>
+          <form id="enrolForm">
+            <label for="enrolStudent">Student</label>
+            <select id="enrolStudent"></select>
+            <label for="enrolModule">Module</label>
+            <select id="enrolModule"></select>
+            <button type="submit">Enrol student</button>
+            <div id="enrolMessage" class="message" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
