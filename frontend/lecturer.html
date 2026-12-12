@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusHub - Lecturer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CampusHub</h1>
+    <div class="who">
+      <span id="userName"></span>
+      <span class="role-tag">Lecturer</span>
+      <button id="logoutButton">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Lecturer dashboard</h2>
+
+    <div class="card">
+      <h3>My modules</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>Students</th></tr></thead>
+          <tbody id="modulesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Record attendance</h3>
+      <div class="grid-2">
+        <div>
+          <label for="attModule">Module</label>
+          <select id="attModule"></select>
+        </div>
+        <div>
+          <label for="attDate">Date of class</label>
+          <input type="date" id="attDate">
+        </div>
+      </div>
+      <button type="button" class="secondary" id="loadStudentsButton">Load students</button>
+
+      <form id="attendanceForm" hidden>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Status</th></tr></thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+        </div>
+        <button type="submit">Save attendance</button>
+      </form>
+      <div id="attendanceMessage" class="message" role="status"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Publish an assignment</h3>
+        <form id="assignmentForm">
+          <label for="asgModule">Module</label>
+          <select id="asgModule"></select>
+          <label for="asgTitle">Title</label>
+          <input type="text" id="asgTitle" required>
+          <label for="asgDescription">Description</label>
+          <textarea id="asgDescription"></textarea>
+          <label for="asgDueDate">Due date</label>
+          <input type="date" id="asgDueDate" required>
+          <button type="submit">Publish assignment</button>
+          <div id="assignmentMessage" class="message" role="status"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>My assignments</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Title</th><th>Due</th></tr></thead>
+            <tbody id="assignmentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/lecturer.js"></script>
+</body>
+</html>
